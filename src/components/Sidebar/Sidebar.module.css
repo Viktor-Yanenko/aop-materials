@@ -206,6 +206,42 @@
     block-size: auto;
 }
 
+/* посилання на документи курсу внизу змісту */
+.docsLink {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-top: 28px;
+    padding: 12px 32px 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.docsLink::after {
+    content: "→";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    transition: transform 0.3s var(--ease), color 0.3s;
+}
+
+.docsLink:hover {
+    border-color: var(--muted);
+    background: var(--surface);
+}
+
+.docsLink:hover .title {
+    color: var(--text);
+}
+
+.docsLink:hover::after {
+    transform: translate(4px, -50%);
+    color: var(--accent);
+}
+
 /* телефон: панель над контентом, згорнута в кнопку */
 @media (max-width: 800px) {
     .sidebar {

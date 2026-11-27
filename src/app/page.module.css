@@ -135,6 +135,42 @@
   color: var(--muted);
 }
 
+/* маленьке посилання на документи під картками */
+.docsLink {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+  animation: rise 0.7s var(--ease) 0.35s both;
+}
+
+.docsLink::before {
+  content: "Документи курсу:";
+  margin-right: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.docsLink::after {
+  content: "→";
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.3s var(--ease);
+}
+
+.docsLink:hover {
+  color: var(--text);
+}
+
+.docsLink:hover::after {
+  transform: translateX(5px);
+  color: var(--accent);
+}
+
 .teachers {
   margin-top: 64px;
   animation: rise 0.7s var(--ease) 0.4s both;

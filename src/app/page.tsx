@@ -35,6 +35,10 @@ export default function Home() {
         </Link>
       </section>
 
+      <Link href="/docs" className={styles.docsLink}>
+        Навчальна програма та методичні вказівки до курсової роботи
+      </Link>
+
       <section className={styles.teachers}>
         <h2 className={styles.teachersTitle}>Викладачі</h2>
         <ul className={styles.teacherList}>

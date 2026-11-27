@@ -101,6 +101,14 @@ export default function Sidebar() {
             </details>
           );
         })}
+        <Link
+          href="/docs"
+          className={styles.docsLink}
+          onClick={() => setOpen(false)}
+        >
+          <span className={styles.label}>Курс</span>
+          <span className={styles.title}>Документи курсу</span>
+        </Link>
       </nav>
     </aside>
   );
