@@ -13,6 +13,7 @@ export const teachers: Teacher[] = [
   {
     name: "Любов Яцків",
     role: "Лекції та практичні заняття",
+    email: "yatskivlf_v@sclnau.com.ua",
   },
 ];
 
