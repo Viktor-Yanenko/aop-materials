@@ -33,6 +33,10 @@ export default function Home() {
           <h2>Практичні роботи</h2>
           <p>{practicals.length} завдань у DOCX</p>
         </Link>
+        <Link href="/sandbox" className={styles.card}>
+          <h2>Пісочниця</h2>
+          <p>Python просто в браузері</p>
+        </Link>
       </section>
 
       <Link href="/docs" className={styles.docsLink}>

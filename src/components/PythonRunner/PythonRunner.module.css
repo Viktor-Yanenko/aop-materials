@@ -1,0 +1,201 @@
+.runner {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+/* верхня смужка: назва файлу і кнопки */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.file::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.run,
+.stop,
+.ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.15s;
+}
+
+.run {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.run::before {
+    content: "▶";
+    font-size: 0.7em;
+}
+
+.run:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.stop {
+    background: var(--accent);
+    color: #fff;
+}
+
+.stop::before {
+    content: "■";
+    font-size: 0.75em;
+}
+
+.ghost {
+    background: none;
+    border-color: var(--border);
+    color: var(--muted);
+}
+
+.ghost:hover {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.run:active,
+.stop:active,
+.ghost:active {
+    transform: scale(0.97);
+}
+
+/* редактор коду і поле вхідних даних */
+.editor,
+.input {
+    display: block;
+    width: 100%;
+    border: 0;
+    resize: vertical;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    tab-size: 4;
+    outline: none;
+}
+
+.editor {
+    padding: 16px;
+    min-height: 120px;
+}
+
+.editor:focus-visible,
+.input:focus-visible {
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.inputBox,
+.outputBox {
+    display: block;
+    border-top: 1px solid var(--border);
+    padding: 10px 16px 14px;
+}
+
+.input {
+    padding: 4px 0 0;
+    min-height: 2.2em;
+}
+
+.label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.hint {
+    font-weight: 400;
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.status {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.75rem;
+}
+
+/* панель результату, трохи темніша за редактор */
+.outputBox {
+    background: var(--bg);
+}
+
+.output {
+    margin-top: 6px;
+    min-height: 3.2em;
+    max-height: 360px;
+    overflow: auto;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.err {
+    color: var(--accent);
+}
+
+.placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+/* телефон */
+@media (max-width: 600px) {
+    .editor {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+
+    .inputBox,
+    .outputBox {
+        padding: 10px 12px 12px;
+    }
+
+    .status {
+        margin-left: 0;
+        width: 100%;
+    }
+}

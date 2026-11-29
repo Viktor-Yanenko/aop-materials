@@ -10,6 +10,7 @@ const links = [
   { href: "/lectures", label: "Лекції" },
   { href: "/practicals", label: "Практичні" },
   { href: "/docs", label: "Документи", hideOnMobile: true },
+  { href: "/sandbox", label: "Пісочниця", hideOnMobile: true },
 ];
 
 export default function Header() {

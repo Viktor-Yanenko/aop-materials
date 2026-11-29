@@ -1,0 +1,36 @@
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.caption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-right: 4px;
+}
+
+.chip {
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.chip:hover {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.chipActive,
+.chipActive:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
