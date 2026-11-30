@@ -3,7 +3,6 @@ export interface PythonExample {
   slug: string;
   title: string;
   code: string;
-  input?: string; // вхідні дані для input(), кожен рядок окремо
 }
 
 export const pythonExamples: PythonExample[] = [
@@ -21,8 +20,6 @@ print("2 + 2 =", 2 + 2)
 age = int(input("Скільки тобі років? "))
 print(f"Привіт, {name}! Через 5 років тобі буде {age + 5}.")
 `,
-    input: `Олена
-18`,
   },
   {
     slug: "loop",
@@ -31,7 +28,6 @@ print(f"Привіт, {name}! Через 5 років тобі буде {age + 5
 for i in range(1, n + 1):
     print(i, "в квадраті =", i ** 2)
 `,
-    input: "5",
   },
   {
     slug: "function",

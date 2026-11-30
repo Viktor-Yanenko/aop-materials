@@ -5,26 +5,50 @@
 
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
 
-// Python-частина: власний input(), який бере рядки з поля «Вхідні дані»,
-// і зрозумілий текст помилки без службових рядків
+// адреса, яку перехоплює service worker (public/python-sw.js)
+const INPUT_URL = new URL("__python_input__", self.location.href).href;
+let inputId = 0;
+
+// Викликається з Python, коли програма дійшла до input().
+// Просимо сторінку показати поле введення і чекаємо відповідь.
+function readInput() {
+  const id = `${Date.now()}-${++inputId}`;
+  postMessage({ type: "input", id });
+  for (let errors = 0; errors < 5; ) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", `${INPUT_URL}?id=${id}`, false); // false = чекати відповідь
+    try {
+      xhr.send();
+    } catch {
+      errors++;
+      continue;
+    }
+    if (xhr.status !== 200) break; // service worker не працює
+    const value = JSON.parse(xhr.responseText);
+    if (value !== null) return value; // null = ще не ввели, питаємо знову
+  }
+  throw new Error(
+    "Браузер не дозволяє введення з клавіатури (можливо, приватний режим)",
+  );
+}
+
+// Python-частина: input() бере рядок із readInput(),
+// а текст помилки охайний, без службових рядків
 const RUNNER = `
 import sys, linecache, traceback
+from pyodide.ffi import JsException
 
-def __run(code, lines):
+def __run(code, read_input):
     # щоб у тексті помилки був видно рядок коду
     linecache.cache["main.py"] = (len(code), None, code.splitlines(True), "main.py")
-    it = iter(lines)
 
     def _input(prompt=""):
         print(prompt, end="")
+        sys.stdout.flush()
         try:
-            value = next(it)
-        except StopIteration:
-            if prompt:
-                print()
-            raise EOFError("не вистачає вхідних даних: додайте рядок у поле «Вхідні дані»") from None
-        print(value)
-        return value
+            return read_input()
+        except JsException as e:
+            raise EOFError(str(e.message)) from None
 
     scope = {"__name__": "__main__", "input": _input}
     try:
@@ -69,13 +93,12 @@ ready.then(
 );
 
 onmessage = async (event) => {
-  const { id, code, input } = event.data;
+  const { id, code } = event.data;
   try {
     const py = await ready;
     // якщо в коді є import numpy тощо, бібліотека довантажиться сама
     await py.loadPackagesFromImports(code, { messageCallback: () => {} });
-    const lines = input === "" ? [] : input.replace(/\n$/, "").split("\n");
-    const error = py.globals.get("__run")(code, py.toPy(lines));
+    const error = py.globals.get("__run")(code, readInput);
     postMessage({
       type: "done",
       id,

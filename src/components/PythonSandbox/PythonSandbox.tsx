@@ -27,12 +27,7 @@ export default function PythonSandbox() {
       </div>
 
       {/* key: при виборі іншого прикладу редактор створюється заново */}
-      <PythonRunner
-        key={example.slug}
-        code={example.code}
-        input={example.input}
-        rows={14}
-      />
+      <PythonRunner key={example.slug} code={example.code} rows={14} />
     </div>
   );
 }

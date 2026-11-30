@@ -6,58 +6,75 @@ import styles from "./PythonRunner.module.css";
 
 interface Props {
   code: string; // початковий код
-  input?: string; // початкові вхідні дані для input()
   rows?: number; // висота редактора в рядках
 }
 
-type Status = "idle" | "loading" | "running";
+type Status = "idle" | "loading" | "running" | "waiting";
 interface Chunk {
   text: string;
-  kind: "out" | "err";
+  kind: "out" | "err" | "in"; // in = те, що ввів користувач
 }
 
 const INDENT = "    ";
 
-export default function PythonRunner({
-  code: initialCode,
-  input: initialInput = "",
-  rows = 12,
-}: Props) {
+export default function PythonRunner({ code: initialCode, rows = 12 }: Props) {
   const [code, setCode] = useState(initialCode);
-  const [input, setInput] = useState(initialInput);
   const [output, setOutput] = useState<Chunk[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [result, setResult] = useState<string | null>(null);
+  // коли програма чекає на input(): функція, що передає рядок у Python
+  const [answer, setAnswer] = useState<((value: string) => void) | null>(null);
   const editor = useRef<HTMLTextAreaElement>(null);
+  const field = useRef<HTMLInputElement>(null);
 
   const busy = status !== "idle";
+
+  // додає текст у результат, склеюючи шматки одного типу
+  function print(text: string, kind: Chunk["kind"]) {
+    setOutput((prev) => {
+      const last = prev[prev.length - 1];
+      if (last?.kind === kind)
+        return [...prev.slice(0, -1), { text: last.text + text, kind }];
+      return [...prev, { text, kind }];
+    });
+  }
 
   async function run() {
     if (busy) return;
     setOutput([]);
     setResult(null);
-    let started = 0;
 
-    const error = await runPython(code, input, {
+    const error = await runPython(code, {
       onLoading: () => setStatus("loading"),
-      onStart: () => {
-        setStatus("running");
-        started = performance.now();
+      onStart: () => setStatus("running"),
+      onOutput: print,
+      onInput: (send) => {
+        setStatus("waiting");
+        setAnswer(() => send);
       },
-      onOutput: (text, kind) =>
-        setOutput((prev) => {
-          // склеюємо шматки одного типу, щоб не плодити зайвих span
-          const last = prev[prev.length - 1];
-          if (last?.kind === kind)
-            return [...prev.slice(0, -1), { text: last.text + text, kind }];
-          return [...prev, { text, kind }];
-        }),
     });
 
-    if (error) setOutput((prev) => [...prev, { text: error, kind: "err" }]);
-    const seconds = ((performance.now() - started) / 1000).toFixed(2);
-    setResult(error ? "Помилка" : `Готово за ${seconds} с`);
+    setAnswer(null);
+    if (error) {
+      // помилку завжди з нового рядка
+      setOutput((prev) => {
+        const last = prev[prev.length - 1];
+        const newline = last && !last.text.endsWith("\n") ? "\n" : "";
+        return [...prev, { text: newline + error, kind: "err" }];
+      });
+    }
+    setResult(error ? "Помилка" : "Програма завершилась");
     setStatus("idle");
+  }
+
+  // Enter у полі введення: показуємо рядок у результаті і віддаємо в Python
+  function onAnswerKey(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key !== "Enter" || !answer) return;
+    const value = e.currentTarget.value;
+    print(value + "\n", "in");
+    answer(value);
+    setAnswer(null);
+    setStatus("running");
   }
 
   // Tab ставить відступ, Enter зберігає відступ, Ctrl+Enter запускає код
@@ -94,7 +111,6 @@ export default function PythonRunner({
 
   function reset() {
     setCode(initialCode);
-    setInput(initialInput);
     setOutput([]);
     setResult(null);
   }
@@ -141,30 +157,16 @@ export default function PythonRunner({
         aria-label="Код на Python"
       />
 
-      <label className={styles.inputBox}>
-        <span className={styles.label}>
-          Вхідні дані{" "}
-          <span className={styles.hint}>
-            кожен рядок це відповідь на один input()
-          </span>
-        </span>
-        <textarea
-          className={styles.input}
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          rows={2}
-          spellCheck={false}
-          wrap="off"
-        />
-      </label>
-
-      <div className={styles.outputBox}>
+      {/* клік по результату ставить курсор у поле введення */}
+      <div className={styles.outputBox} onClick={() => field.current?.focus()}>
         <div className={styles.label}>
           Результат
           <span className={styles.status} aria-live="polite">
             {status === "loading" &&
               "Завантаження Python… перший запуск триває кілька секунд"}
             {status === "running" && "Виконується…"}
+            {status === "waiting" &&
+              "Чекає на введення: надрукуйте відповідь і натисніть Enter"}
             {status === "idle" && result}
           </span>
         </div>
@@ -175,10 +177,25 @@ export default function PythonRunner({
             </span>
           )}
           {output.map((c, i) => (
-            <span key={i} className={c.kind === "err" ? styles.err : undefined}>
+            <span
+              key={i}
+              className={c.kind === "out" ? undefined : styles[c.kind]}
+            >
               {c.text}
             </span>
           ))}
+          {answer && (
+            <input
+              ref={field}
+              className={styles.field}
+              onKeyDown={onAnswerKey}
+              autoFocus
+              spellCheck={false}
+              autoCapitalize="off"
+              autoComplete="off"
+              aria-label="Введення для input()"
+            />
+          )}
         </pre>
       </div>
     </div>

@@ -95,9 +95,8 @@
     transform: scale(0.97);
 }
 
-/* редактор коду і поле вхідних даних */
-.editor,
-.input {
+/* редактор коду */
+.editor {
     display: block;
     width: 100%;
     border: 0;
@@ -109,28 +108,19 @@
     line-height: 1.6;
     tab-size: 4;
     outline: none;
-}
-
-.editor {
     padding: 16px;
     min-height: 120px;
 }
 
-.editor:focus-visible,
-.input:focus-visible {
+.editor:focus-visible {
     box-shadow: inset 2px 0 0 var(--accent);
 }
 
-.inputBox,
 .outputBox {
     display: block;
     border-top: 1px solid var(--border);
     padding: 10px 16px 14px;
-}
-
-.input {
-    padding: 4px 0 0;
-    min-height: 2.2em;
+    cursor: text;
 }
 
 .label {
@@ -141,12 +131,6 @@
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--muted);
-}
-
-.hint {
-    font-weight: 400;
-    font-size: 0.75rem;
-    opacity: 0.8;
 }
 
 .status {
@@ -177,6 +161,26 @@
     color: var(--accent);
 }
 
+/* те, що ввів користувач */
+.in {
+    color: var(--practical);
+}
+
+/* поле введення прямо в кінці результату, як у терміналі */
+.field {
+    display: inline-block;
+    min-width: 8ch;
+    width: 50%;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px dashed var(--practical);
+    background: transparent;
+    color: var(--practical);
+    font: inherit;
+    caret-color: var(--practical);
+    outline: none;
+}
+
 .placeholder {
     color: var(--muted);
     opacity: 0.7;
@@ -189,7 +193,6 @@
         font-size: 0.85rem;
     }
 
-    .inputBox,
     .outputBox {
         padding: 10px 12px 12px;
     }
