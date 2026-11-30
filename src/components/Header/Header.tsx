@@ -11,6 +11,7 @@ const links = [
   { href: "/practicals", label: "Практичні" },
   { href: "/docs", label: "Документи", hideOnMobile: true },
   { href: "/sandbox", label: "Пісочниця", hideOnMobile: true },
+  { href: "/test", label: "Тест", hideOnMobile: true },
 ];
 
 export default function Header() {

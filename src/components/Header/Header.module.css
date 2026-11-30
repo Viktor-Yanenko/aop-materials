@@ -91,7 +91,7 @@
 }
 
 /* планшет і телефон: коротка назва */
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
     .logoFull {
         display: none;
     }

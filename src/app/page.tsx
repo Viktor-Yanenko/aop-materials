@@ -37,6 +37,10 @@ export default function Home() {
           <h2>Пісочниця</h2>
           <p>Python просто в браузері</p>
         </Link>
+        <Link href="/test" className={styles.card}>
+          <h2>Тест</h2>
+          <p>Перевірка знань з усього курсу</p>
+        </Link>
       </section>
 
       <Link href="/docs" className={styles.docsLink}>
