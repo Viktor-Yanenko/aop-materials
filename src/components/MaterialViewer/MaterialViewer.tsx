@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { previewUrl, downloadUrl } from "@/data/materials";
+import CatLoader from "@/components/CatLoader/CatLoader";
 import styles from "./MaterialViewer.module.css";
 
 export interface ViewerFile {
@@ -57,6 +58,13 @@ export default function MaterialViewer({ files, children }: Props) {
       <div
         className={`${styles.viewer} ${file.format === "pptx" ? styles.slides : ""}`}
       >
+        {/* котик під iframe: видно, поки Google Drive не намалює документ */}
+        <div className={styles.loading}>
+          <CatLoader
+            label="Відкриваємо документ"
+            hint="Довго не відкривається? Скористайтеся кнопкою «Відкрити в Google Drive» вище."
+          />
+        </div>
         {/* key: при зміні файлу iframe створюється заново (і плавно з’являється) */}
         <iframe
           key={file.id}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { quiz, quizUrl, quizEmbedUrl } from "@/data/quiz";
+import CatLoader from "@/components/CatLoader/CatLoader";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -37,7 +38,12 @@ export default function TestPage() {
           {embed && (
             <div className={styles.frame}>
               {/* видно лише поки форма вантажиться: iframe перекриває цей напис */}
-              <p className={styles.loading}>Завантаження тесту…</p>
+              <div className={styles.loading}>
+                <CatLoader
+                  label="Завантаження тесту"
+                  hint="Форма не з’являється? Відкрийте її в новій вкладці кнопкою вище."
+                />
+              </div>
               <iframe
                 src={quizEmbedUrl(formId)}
                 title={quiz.title}

@@ -1,0 +1,282 @@
+/* ----- обгортка ----- */
+.loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    animation: show 0.4s var(--ease) both;
+}
+
+.cat {
+    width: 150px;
+    height: auto;
+    overflow: visible;
+}
+
+.sm {
+    gap: 6px;
+    padding: 12px;
+}
+
+.sm .cat {
+    width: 104px;
+}
+
+/* ----- лінії котика: кольори з теми, тож працює і в темній ----- */
+.line,
+.thin {
+    fill: none;
+    stroke: var(--text);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.line {
+    stroke-width: 2.4;
+}
+
+.thin {
+    stroke-width: 1.2;
+    opacity: 0.55;
+}
+
+.body {
+    fill: var(--surface);
+}
+
+.floor {
+    stroke: var(--border);
+    stroke-width: 2;
+    stroke-dasharray: 2 6;
+    stroke-linecap: round;
+}
+
+.ear {
+    fill: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.eyes {
+    fill: var(--text);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4.2s infinite;
+}
+
+.nose {
+    fill: var(--accent);
+}
+
+.pawPad {
+    fill: var(--text);
+}
+
+.yarn {
+    fill: var(--accent);
+}
+
+.yarnLine {
+    fill: none;
+    stroke: color-mix(in srgb, var(--surface) 70%, transparent);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+}
+
+.thread {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 3 3;
+    animation: thread 1.8s linear infinite;
+}
+
+/* ----- рухи ----- */
+.tail {
+    transform-origin: 30px 72px;
+    animation: tail 2.4s ease-in-out infinite alternate;
+}
+
+.head {
+    transform-origin: 60px 44px;
+    animation: watch 1.8s var(--ease) infinite;
+}
+
+.paw {
+    transform-origin: 62px 58px;
+    animation: swat 1.8s var(--ease) infinite;
+}
+
+.ball {
+    animation: roll 1.8s var(--ease) infinite;
+}
+
+.ballSpin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 1.8s var(--ease) infinite;
+}
+
+/* лапка: замах, удар, назад */
+@keyframes swat {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    12% {
+        transform: rotate(-18deg);
+    }
+
+    22% {
+        transform: rotate(6deg);
+    }
+
+    34% {
+        transform: rotate(0);
+    }
+}
+
+/* клубок відлітає вправо й повільно вертається до лапки */
+@keyframes roll {
+
+    0%,
+    20% {
+        transform: translateX(0);
+    }
+
+    45% {
+        transform: translateX(16px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes spin {
+
+    0%,
+    20% {
+        transform: rotate(0);
+    }
+
+    45% {
+        transform: rotate(200deg);
+    }
+
+    100% {
+        transform: rotate(0);
+    }
+}
+
+/* голова стежить за клубком */
+@keyframes watch {
+
+    0%,
+    20%,
+    100% {
+        transform: rotate(0);
+    }
+
+    45% {
+        transform: rotate(6deg);
+    }
+}
+
+@keyframes tail {
+    from {
+        transform: rotate(-8deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    90%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    94% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes thread {
+    to {
+        stroke-dashoffset: -12;
+    }
+}
+
+/* ----- підпис ----- */
+.label {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.sm .label {
+    font-size: 0.78rem;
+}
+
+.dots span {
+    animation: dot 1.4s infinite;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes dot {
+
+    0%,
+    60%,
+    100% {
+        opacity: 0.2;
+    }
+
+    30% {
+        opacity: 1;
+    }
+}
+
+/* підказка з'являється лише якщо чекаємо довше 10 секунд */
+.hint {
+    max-width: 34ch;
+    font-size: 0.85rem;
+    color: var(--muted);
+    animation: show 0.6s var(--ease) 10s both;
+}
+
+@keyframes show {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* хто вимкнув анімації в системі, бачить спокійного котика */
+@media (prefers-reduced-motion: reduce) {
+
+    .loader *:not(.hint),
+    .loader {
+        animation: none !important;
+    }
+}

@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { runPython, stopPython } from "@/lib/python";
+import CatLoader from "@/components/CatLoader/CatLoader";
 import styles from "./PythonRunner.module.css";
 
 interface Props {
@@ -170,7 +171,11 @@ export default function PythonRunner({ code: initialCode, rows = 12 }: Props) {
             {status === "idle" && result}
           </span>
         </div>
-        <pre className={styles.output}>
+        {/* перший запуск: поки Python вантажиться, грається котик */}
+        {status === "loading" && (
+          <CatLoader size="sm" label="Котик розмотує Python" />
+        )}
+        <pre className={styles.output} hidden={status === "loading"}>
           {output.length === 0 && status === "idle" && !result && (
             <span className={styles.placeholder}>
               Натисніть «Запустити» або Ctrl + Enter
