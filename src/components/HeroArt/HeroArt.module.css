@@ -1,0 +1,304 @@
+/* ----- сцена ----- */
+.scene {
+    position: relative;
+    height: 440px;
+    display: grid;
+    place-items: center;
+}
+
+/* м'яке світло за вікном */
+.glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%);
+    animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    50% {
+        transform: scale(1.12);
+        opacity: 0.7;
+    }
+}
+
+/* орбіти: еліпси, що повільно обертаються; по кожній «бігає» точка */
+.orbit {
+    position: absolute;
+    border: 1px dashed var(--border);
+    border-radius: 50%;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.orbitA {
+    width: 470px;
+    height: 270px;
+    animation: spinA 38s linear infinite;
+}
+
+.orbitB {
+    width: 380px;
+    height: 360px;
+    animation: spinB 52s linear infinite reverse;
+}
+
+.orbitB::after {
+    background: var(--practical);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--practical) 18%, transparent);
+}
+
+@keyframes spinA {
+    from {
+        transform: rotate(-22deg);
+    }
+
+    to {
+        transform: rotate(338deg);
+    }
+}
+
+@keyframes spinB {
+    from {
+        transform: rotate(40deg);
+    }
+
+    to {
+        transform: rotate(400deg);
+    }
+}
+
+/* ----- вікно з кодом (завжди темне, як справжній редактор) ----- */
+.window {
+    position: relative;
+    z-index: 2;
+    width: min(360px, 92%);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #201e1b;
+    color: #ece8e1;
+    border: 1px solid #36322c;
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45);
+    transform: rotate(-3deg);
+    transition: transform 0.6s var(--ease);
+}
+
+.window:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.bar,
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #2a2723;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #9b958b;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4a453e;
+}
+
+.dots i:first-child {
+    background: #e07a4f;
+}
+
+.status,
+.statusDone {
+    font-size: 10px;
+    color: #e0a54f;
+}
+
+.statusDone {
+    color: #93c36e;
+}
+
+.code {
+    padding: 14px 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.line {
+    display: flex;
+    gap: 14px;
+    padding: 0 14px;
+    border-left: 3px solid transparent;
+    white-space: pre;
+    transition: background 0.25s, border-color 0.25s;
+}
+
+/* рядок, що виконується зараз */
+.active {
+    background: rgb(224 122 79 / 0.16);
+    border-left-color: #e07a4f;
+}
+
+.ln {
+    width: 12px;
+    text-align: right;
+    color: #6b665e;
+}
+
+.active .ln {
+    color: #e07a4f;
+}
+
+/* ефект «друкування»: рядок відкривається зліва направо по символу */
+.typed {
+    /* backwards: до старту рядок схований, після кінця просто видимий */
+    animation: type calc(var(--n) * 0.035s) steps(var(--n)) var(--d) backwards;
+}
+
+@keyframes type {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.kw {
+    color: #e07a4f;
+    font-weight: 600;
+}
+
+.fn {
+    color: #93c36e;
+}
+
+.num {
+    color: #e0a54f;
+}
+
+.cursor {
+    align-self: center;
+    width: 8px;
+    height: 15px;
+    background: #e07a4f;
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.footer {
+    justify-content: flex-start;
+}
+
+.footer b {
+    color: #ece8e1;
+    font-weight: 600;
+}
+
+/* нове значення «вистрибує» */
+.pop {
+    display: inline-block;
+    animation: pop 0.45s var(--ease);
+}
+
+@keyframes pop {
+    from {
+        transform: translateY(-6px) scale(1.3);
+        color: var(--accent);
+    }
+}
+
+/* ----- плаваючі картки ----- */
+.card {
+    position: absolute;
+    z-index: 3;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 14px 34px -12px rgb(0 0 0 / 0.22);
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.cardTitle {
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.cardVars {
+    top: 18px;
+    right: -8px;
+}
+
+.vars {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.var b {
+    color: var(--accent);
+    min-width: 1.4em;
+}
+
+.cardStep {
+    bottom: 22px;
+    left: -10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation-delay: -2.5s;
+}
+
+.stepIcon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.stepText {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}

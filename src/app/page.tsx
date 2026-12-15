@@ -2,6 +2,7 @@ import Link from "next/link";
 import { materials, getMaterialsByType } from "@/data/materials";
 import styles from "./page.module.css";
 import { teachers, initials } from "@/data/teachers";
+import HeroArt from "@/components/HeroArt/HeroArt";
 
 export default function Home() {
   const lectures = getMaterialsByType("lecture");
@@ -11,17 +12,24 @@ export default function Home() {
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
-        <p className={styles.kicker}>Навчальна дисципліна</p>
-        <h1 className={styles.title}>Алгоритмізація та основи програмування</h1>
-        <p className={styles.lead}>
-          Лекції та практичні роботи курсу в порядку робочої програми.
-          Переглядайте матеріали онлайн або завантажуйте собі.
-        </p>
-        {first && (
-          <Link href={`/materials/${first.slug}`} className={styles.button}>
-            Почати навчання
-          </Link>
-        )}
+        <div className={styles.heroText}>
+          <p className={styles.kicker}>Навчальна дисципліна</p>
+          <h1 className={styles.title}>
+            Алгоритмізація та основи програмування
+          </h1>
+          <p className={styles.lead}>
+            Лекції та практичні роботи курсу в порядку робочої програми.
+            Переглядайте матеріали онлайн або завантажуйте собі.
+          </p>
+          {first && (
+            <Link href={`/materials/${first.slug}`} className={styles.button}>
+              Почати навчання
+            </Link>
+          )}
+        </div>
+        <div className={styles.heroArt}>
+          <HeroArt />
+        </div>
       </section>
 
       <section className={styles.cards}>
