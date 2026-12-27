@@ -1,0 +1,204 @@
+/* кнопка в шапці, у пару до перемикача теми */
+.trigger {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.trigger:hover {
+    border-color: var(--text);
+    background: var(--surface);
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* вікно пошуку */
+.dialog {
+    width: min(640px, calc(100vw - 32px));
+    max-height: min(560px, calc(100dvh - 32px));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.25);
+    overflow: hidden;
+}
+
+.dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: pop 0.25s var(--ease);
+}
+
+.dialog::backdrop {
+    background: rgb(20 18 15 / 0.45);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+}
+
+/* поки вікно відкрите, сторінка під ним не прокручується */
+:global(html):has(.dialog[open]) {
+    overflow: hidden;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.input {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1.05rem;
+}
+
+.input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.esc {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+.hint {
+    padding: 28px 20px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.results {
+    list-style: none;
+    overflow-y: auto;
+    padding: 8px;
+    scrollbar-width: thin;
+}
+
+.item {
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+}
+
+.current {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.practical {
+    color: var(--practical);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.title mark {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: inherit;
+    border-radius: 2px;
+}
+
+.meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.footer {
+    display: flex;
+    gap: 18px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.footer kbd {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0 5px;
+}
+
+/* телефон: вікно на всю ширину зверху, без підказок про клавіатуру */
+@media (max-width: 600px) {
+    .dialog {
+        margin-top: 12px;
+    }
+
+    .item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .meta {
+        white-space: normal;
+    }
+
+    .footer,
+    .esc {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dialog[open] {
+        animation: none;
+    }
+}

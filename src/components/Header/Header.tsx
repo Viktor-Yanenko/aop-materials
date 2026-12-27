@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
+import Search from "@/components/Search/Search";
 
 const links = [
   { href: "/", label: "Головна", hideOnMobile: true },
@@ -42,6 +43,7 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
+          <Search />
           <ThemeToggle />
         </nav>
       </div>
